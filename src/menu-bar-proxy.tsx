@@ -261,7 +261,7 @@ export default function MenuBarProxy() {
       const safeConfigName = shellEscape(configName);
       const safeXrayPath = shellEscape(xrayPath);
       const xrayBin = fs.existsSync(path.join(xrayPath, "xray")) ? "./xray" : "xray";
-      const cmd = `new-session -d -s ${shellEscape(sessionName)} "export PATH='${ENV_PATH}' && cd ${safeXrayPath} && ${xrayBin} -config ${safeConfigName}"`;
+      const cmd = `new-session -d -s ${shellEscape(sessionName)} "export PATH='${ENV_PATH}' && cd ${safeXrayPath} && ${xrayBin} -config ${safeConfigName}; echo EXIT_CODE=\\$?; sleep 30"`;
 
       await tmux(cmd);
 
@@ -284,6 +284,13 @@ export default function MenuBarProxy() {
           );
         } catch (captureError) {
           console.log("Could not capture session output:", captureError);
+          console.log("Debug info:", {
+            ENV_PATH,
+            xrayPath,
+            xrayBin: fs.existsSync(path.join(xrayPath, "xray")) ? "./xray" : "xray",
+            configName,
+            configExists: fs.existsSync(path.join(xrayPath, configName)),
+          });
         }
 
         showToast(Toast.Style.Failure, "Failed to start proxy. Check config and logs");
