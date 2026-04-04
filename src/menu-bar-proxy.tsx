@@ -7,7 +7,7 @@ import * as path from "path";
 import * as net from "net";
 import { getXrayPath } from "./utils/xray-config";
 import { loadSubscriptionConfigs, getSubscriptions, updateSubscription } from "./utils/subscription";
-import { Preferences, safePort, sanitizeShellArg, shellEscape } from "./utils/types";
+import { safePort, sanitizeShellArg, shellEscape } from "./utils/types";
 
 const cache = new Cache({ namespace: "menu-bar-proxy" });
 
