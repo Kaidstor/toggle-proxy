@@ -16,7 +16,6 @@ import * as fs from "fs";
 import * as path from "path";
 import { getXrayPath } from "./utils/xray-config";
 
-
 interface ConfigItem {
   name: string;
   path: string;

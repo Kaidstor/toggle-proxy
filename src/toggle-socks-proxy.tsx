@@ -4,7 +4,6 @@ import * as fs from "fs";
 import * as path from "path";
 import { generateXrayConfig, getXrayPath } from "./utils/xray-config";
 
-
 export default function GenerateXrayConfig() {
   const prefs = getPreferenceValues<Preferences>();
   const [vlessConfig, setVlessConfig] = useState<string>("");

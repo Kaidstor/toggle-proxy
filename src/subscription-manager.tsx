@@ -20,7 +20,6 @@ import {
   updateSubscription,
 } from "./utils/subscription";
 
-
 export default function SubscriptionManager() {
   const prefs = getPreferenceValues<Preferences>();
   const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
